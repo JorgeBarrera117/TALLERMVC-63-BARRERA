@@ -1,0 +1,12 @@
+/* Estilos Globales del Sistema */
+
+/* Efecto de opacidad para textos secundarios en el pie de página */
+.footer-opacity {
+    opacity: 0.8;
+}
+
+/* Transición suave para los enlaces del footer */
+.footer-opacity:hover {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
