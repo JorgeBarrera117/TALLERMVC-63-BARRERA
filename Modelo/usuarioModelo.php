@@ -8,18 +8,21 @@ class UsuarioModelo {
         $this->conexion = (new Conexion())->conectar();
     }
 
-    public function registrarUsuario(string $username, string $password): bool {
+    public function registrarUsuario(string $username, string $password, int $edad, string $cedula, string $correo): bool {
         // Encriptar la contraseña de forma segura
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         
-        $sql = "INSERT INTO users (username, password) VALUES (:username, :password)";
+        $sql = "INSERT INTO users (username, password, edad, cedula, correo) VALUES (:username, :password, :edad, :cedula, :correo)";
         try {
             $consulta = $this->conexion->prepare($sql);
             $consulta->bindParam(':username', $username);
             $consulta->bindParam(':password', $hashedPassword);
+            $consulta->bindParam(':edad', $edad);
+            $consulta->bindParam(':cedula', $cedula);
+            $consulta->bindParam(':correo', $correo);
             return $consulta->execute();
         } catch (PDOException $e) {
-            // Error, posiblemente el username ya existe (UNIQUE constraint)
+            // Error, posiblemente el username, cedula o correo ya existen (UNIQUE constraint)
             return false;
         }
     }

@@ -1,5 +1,11 @@
-<div class="container mt-5">
-    <div class="row justify-content-center">
+<div class="container flex-grow-1 d-flex flex-column justify-content-center">
+    <div class="row align-items-center justify-content-center w-100">
+        <!-- Columna de la Imagen -->
+        <div class="col-md-6 text-center d-none d-md-block">
+            <img src="img/paises.png" alt="Sistema de Países" class="img-fluid" style="max-height: 450px; object-fit: contain;">
+        </div>
+        
+        <!-- Columna de la Tarjeta -->
         <div class="col-md-5">
             <div class="card shadow-sm border-0">
                 <div class="card-body p-5">

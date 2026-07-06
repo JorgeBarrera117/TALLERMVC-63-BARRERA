@@ -42,17 +42,35 @@ class UsuarioControlador {
     public function procesarRegistro(): void {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $username = trim($_POST['username'] ?? '');
+            $edad = (int)($_POST['edad'] ?? 0);
+            $cedula = trim($_POST['cedula'] ?? '');
+            $correo = trim($_POST['correo'] ?? '');
             $password = trim($_POST['password'] ?? '');
+            $confirm_password = trim($_POST['confirm_password'] ?? '');
             
-            if ($username !== '' && $password !== '') {
-                $registrado = $this->usuarioModelo->registrarUsuario($username, $password);
+            if ($username !== '' && $password !== '' && $edad > 0 && $cedula !== '' && $correo !== '' && $confirm_password !== '') {
+                if ($password !== $confirm_password) {
+                    $this->mostrarRegistro("Las contraseñas no coinciden. Por favor, intenta de nuevo.");
+                    return;
+                }
+
+                $registrado = $this->usuarioModelo->registrarUsuario($username, $password, $edad, $cedula, $correo);
                 if ($registrado) {
-                    $this->mostrarRegistro('', "Registro exitoso. ¡Ahora puedes iniciar sesión!");
+                    // Iniciar sesión automáticamente tras el registro
+                    $usuario = $this->usuarioModelo->verificarUsuario($username, $password);
+                    if ($usuario) {
+                        $_SESSION['user_id'] = $usuario['id'];
+                        $_SESSION['username'] = $usuario['username'];
+                        header("Location: index.php");
+                        exit();
+                    } else {
+                        $this->mostrarRegistro('', "Registro exitoso. ¡Ahora puedes iniciar sesión!");
+                    }
                 } else {
-                    $this->mostrarRegistro("Error al registrar. Es posible que el nombre de usuario ya exista.");
+                    $this->mostrarRegistro("Error al registrar. Es posible que el usuario, correo o cédula ya estén registrados.");
                 }
             } else {
-                $this->mostrarRegistro("Por favor, completa todos los campos.");
+                $this->mostrarRegistro("Por favor, completa todos los campos correctamente.");
             }
         }
     }
